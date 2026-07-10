@@ -1,3 +1,9 @@
+![Version](https://img.shields.io/badge/version-V3.0-blue)
+
+![License](https://img.shields.io/badge/license-MIT-green)
+
+![Platform](https://img.shields.io/badge/platform-Windows-blue)
+
 # Codex Desktop Windows 企业级部署与故障恢复手册
 
 ## 项目简介
