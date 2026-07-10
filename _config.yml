@@ -1,19 +1,15 @@
-release:
-2026-07-10
-
-author:
-yongzheng250100-commits
-
-environment:
-Windows 10/11
-Codex Desktop
-GitHub Pages
-
-title: Codex Desktop Windows 企业级部署与故障恢复手册
-
-theme: minima
-
-header_pages:
-  - docs/index.md
-  - docs/install.md
-  - docs/troubleshooting.md
+﻿# _config.yml - GitHub Pages configuration
+title: "Codex Desktop Windows 企业级部署与故障恢复知识库 V4.0"
+description: "Enterprise Knowledge Base for Codex Desktop deployment, troubleshooting, and operations on Windows"
+theme: jekyll-theme-cayman
+markdown: GFM
+highlighter: rouge
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: true
+include:
+  - docs/
+  - tools/
+show_downloads: true

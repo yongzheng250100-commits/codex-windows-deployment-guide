@@ -1,91 +1,54 @@
-
-内容：
-
-```powershell
-Write-Host "
+﻿Write-Host @"
 =================================
  Codex Health Check V4.0
 =================================
-"
+"@
 
+$report = @()
 
-$report=@()
-
-
-function Check($name,$result)
-{
-
-if($result)
-{
-$status="OK"
-}
-else
-{
-$status="FAILED"
+function Check($name, $result) {
+    if ($result) { $status = "OK" } else { $status = "FAILED" }
+    $report += "$name : $status"
+    Write-Host "$name : $status"
 }
 
+# PowerShell Version
+Check "PowerShell Version" ($PSVersionTable.PSVersion.Major -ge 7)
 
-$report += "$name : $status"
+# Codex CLI
+$codex = Get-Command codex -ErrorAction SilentlyContinue
+Check "Codex Command" ($null -ne $codex)
 
-Write-Host "$name : $status"
+# .codex Folder
+Check ".codex Folder" (Test-Path "$env:USERPROFILE\.codex")
 
-}
+# .codex/config Folder
+Check ".codex/config Folder" (Test-Path "$env:USERPROFILE\.codex\config")
 
+# Sandbox Config
+Check "Sandbox Config" (Test-Path "$env:USERPROFILE\.codex\config\sandbox*")
 
+# MCP Config
+Check "MCP Config" (Test-Path "$env:USERPROFILE\.codex\config\mcp*")
 
-# PowerShell
+# Network: GitHub
+$net = Test-NetConnection github.com -Port 443 -WarningAction SilentlyContinue
+Check "GitHub Network" ($net.TcpTestSucceeded)
 
-Check `
-"PowerShell Version" `
-($PSVersionTable.PSVersion.Major -ge 7)
+# Network: OpenAI (optional)
+try {
+    $openaiNet = Test-NetConnection api.openai.com -Port 443 -WarningAction SilentlyContinue
+    Check "OpenAI Network" ($openaiNet.TcpTestSucceeded)
+} catch { Check "OpenAI Network" $false }
 
+# Disk Space
+$drive = Get-PSDrive C | Select-Object -ExpandProperty Free
+$diskOk = $drive -gt 1GB
+Check "Disk Space (>1GB)" $diskOk
 
+# Output report
+$report | Out-File ".\reports\health-report.txt"
+Write-Host @"
 
-# Codex
-
-$codex =
-Get-Command codex `
--ErrorAction SilentlyContinue
-
-
-Check `
-"Codex Command" `
-($null -ne $codex)
-
-
-
-# Config
-
-Check `
-".codex Folder" `
-(Test-Path "$env:USERPROFILE\.codex")
-
-
-
-# Network
-
-$net =
-Test-NetConnection github.com -Port 443
-
-
-Check `
-"GitHub Network" `
-($net.TcpTestSucceeded)
-
-
-
-# Output
-
-
-$report |
-Out-File `
-".\reports\health-report.txt"
-
-
-Write-Host "
-
-报告生成:
-
-reports\health-report.txt
-
-"
+报告生成: reports\health-report.txt
+"@
