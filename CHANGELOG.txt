@@ -1,0 +1,11 @@
+CHANGELOG
+
+V3.0
+
+新增：
+
+-   企业级部署结构
+-   Sandbox故障恢复流程
+-   MCP排查流程
+-   CCSwitch API说明
+-   Windows维护建议
